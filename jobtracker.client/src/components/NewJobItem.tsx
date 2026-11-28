@@ -54,6 +54,9 @@ export default function NewJobItem() {
                 if (createMore) {       //dont leave page
                     e.currentTarget.reset();
                     e.currentTarget["create-more"].checked = true;
+
+                    setStateModel(0);
+                    setStateStatus(0);
                 }
                 else navi("/");
             }
