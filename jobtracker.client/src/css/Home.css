@@ -9,8 +9,14 @@
     margin: 2em;
 }
 
+#page-btns {
+    justify-content: space-between;
+    margin: 0 auto;
+    display: flex;
+    width: 10em;
+}
+
 #page-btns button {
-    margin-bottom: 0;
     border-top: none;
-    margin-top: 0;
+    margin: 0;
 }
