@@ -80,6 +80,13 @@ button {
     margin: 0.5rem;
 }
 
+button[disabled] {
+    background-color: var(--primary-color-4);
+    color: var(--primary-color-2);
+    cursor: auto;
+    opacity: 1;
+}
+
 h1, h2 {
     color: var(--primary-color-1);
 }

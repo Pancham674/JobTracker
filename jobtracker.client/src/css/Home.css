@@ -8,3 +8,15 @@
 .loading {
     margin: 2em;
 }
+
+#page-btns {
+    justify-content: space-between;
+    margin: 0 auto;
+    display: flex;
+    width: 10em;
+}
+
+#page-btns button {
+    border-top: none;
+    margin: 0;
+}

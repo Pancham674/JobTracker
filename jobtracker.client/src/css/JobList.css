@@ -1,6 +1,9 @@
 #table-container {
+    border: var(--primary-color-1) 1px solid;
+    scrollbar-width: thin;
+    max-height: 365px; /*33.19(px is a tr) * 11 (10 rows + header)*/
     overflow: auto;
-    max-height: 374px; /*34(px is a tr) * 11 (10 rows + headers)*/
+    height: 400px;
 }
 
 tr:nth-child(even) {
@@ -60,5 +63,5 @@ th#apply-date {
 }
 
 td.header {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
 }
