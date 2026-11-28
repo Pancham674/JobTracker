@@ -8,3 +8,9 @@
 .loading {
     margin: 2em;
 }
+
+#page-btns button {
+    margin-bottom: 0;
+    border-top: none;
+    margin-top: 0;
+}
