@@ -6,7 +6,7 @@ import type React from "react";
 import "../css/NewJobItem.css";
 
 export default function NewJobItem() {
-    const [customLinks, setCustomLinks] = useState<ICustomLink[]>([createEmptyLink()]);
+    const [customLinks, setCustomLinks] = useState<ICustomLink[]>([createEmptyLink(1)]);
     const [jobItem, setJobItem] = useState<IJobItem>();
     const [stateStatus, setStateStatus] = useState(0);
     const [stateModel, setStateModel] = useState(0);
@@ -22,8 +22,9 @@ export default function NewJobItem() {
                 setStateModel(grabbedItem.model);
                 setStateStatus(grabbedItem.status);
                 setCustomLinks(Object.entries(grabbedItem.hyperlinks).map(
-                    ([k, v]) => 
-                        ({ title: k,
+                    ([k, v], i) => 
+                        ({ id: i,
+                           title: k,
                            source: v})
                 ));
             }
@@ -44,7 +45,7 @@ export default function NewJobItem() {
                 newItem.status = Number(newItem.status);
                 newItem.model = Number(newItem.model);
                 newItem.travelTime = e.currentTarget["travel-time"].value;
-                newItem.hyperlinks = getHyperlinks(customLinks);
+                newItem.hyperlinks = convertHyperlinksToRecord(customLinks);
 
                 //if true then link titles were identical, even though it shouldnt be
                 if (customLinks.length > Object.keys(newItem.hyperlinks).length) throw new Error("Please make sure that every link title is distinct from one another and try again.")
@@ -61,7 +62,7 @@ export default function NewJobItem() {
 
                     setStateModel(0);
                     setStateStatus(0);
-                    setCustomLinks([createEmptyLink()]);
+                    setCustomLinks([createEmptyLink(1)]);
                 }
                 else navi("/");
             }
@@ -143,7 +144,7 @@ export default function NewJobItem() {
                 <legend>Hyperlinks (5 max.)</legend>
                 <div className="btns links">
                     <button disabled={customLinks.length >= 5} 
-                            onClick={() => setCustomLinks([...customLinks, createEmptyLink()])}
+                            onClick={() => setCustomLinks([...customLinks, createEmptyLink(customLinks.length +1)])}
                             type="button">Add more links
                     </button>
                     <button disabled={customLinks.length <= 1} 
@@ -152,7 +153,7 @@ export default function NewJobItem() {
                     </button>
                 </div>
                 <div id="custom-links">
-                    { customLinks.map((cl, i) => <CustomHyperlink key={i} customLink={cl}/>) }
+                    { customLinks.map(cl => <CustomHyperlink key={cl.id} customLink={cl} setCustomLinks={setCustomLinks}/>) }
                 </div>
             </fieldset>
 
@@ -175,47 +176,52 @@ export default function NewJobItem() {
         </form>
     );
 }
-function createEmptyLink(): ICustomLink { 
+
+function CustomHyperlink ({customLink, setCustomLinks}: {customLink: ICustomLink, setCustomLinks: React.Dispatch<React.SetStateAction<ICustomLink[]>>} ) {
+    function handleCustomLinkChange(customLink: ICustomLink, newValue: string, attrToChange: LinkAttribute) {
+        if (attrToChange === "Title") customLink.title = newValue;
+        else if (attrToChange === "Source") customLink.source = newValue;
+        
+        setCustomLinks(prev => prev.map(cl => cl.id === customLink.id ? customLink : cl));      //replace current customlink in state
+    }
+    
+    return(
+        <div className="custom-hyperlink">
+            <label> Title:
+                <input className="title" placeholder="LinkedIn, Glassdoor, etc." required  
+                    value={customLink.title} onChange={(e) => handleCustomLinkChange(customLink, e.currentTarget.value, "Title")}/>
+            </label>
+            <label>Source:
+                <input className="value" placeholder="https://www.linkedin.com/..." required
+                    value={customLink.source} onChange={(e) => handleCustomLinkChange(customLink, e.currentTarget.value, "Source")}/>
+            </label>
+        </div>
+    );
+
+    type LinkAttribute = "Title" | "Source";
+}
+
+function createEmptyLink(id: number): ICustomLink { 
     return {
+        id: id,
         title: "",
         source: ""
     }
 };
 
-//Returns true if any title or source from custom links array is empty
+/**Returns true if any title or source from custom links array is empty*/
 function isAnyCustomLinkEmpty(icl: ICustomLink[]) {
     return icl.find(cl => cl.title.trim() == "" || cl.source.trim() == "") != undefined;
 }
 
-function getHyperlinks(icl: ICustomLink[]) {
+function convertHyperlinksToRecord(icl: ICustomLink[]) {
     const result: Record<string, string> = {};
     icl.forEach(cl => result[cl.title] = cl.source);
     return result;
 }
 
-function updateLinkValues(customLink: ICustomLink, newValue: string, attrToChange: LinkAttribute) {
-    if (attrToChange === "Title") customLink.title = newValue;
-    else if (attrToChange === "Source") customLink.source = newValue;
-}
-
-function CustomHyperlink ({customLink}: {customLink: ICustomLink} ) {
-    return(
-        <div className="custom-hyperlink">
-            <label> Title:
-                <input className="title" placeholder="LinkedIn, Glassdoor, etc." required  
-                    defaultValue={customLink.title} onChange={(e) => updateLinkValues(customLink, e.currentTarget.value, "Title")}/>
-            </label>
-            <label>Source:
-                <input className="value" placeholder="https://www.linkedin.com/..." required
-                    defaultValue={customLink.source} onChange={(e) => updateLinkValues(customLink, e.currentTarget.value, "Source")}/>
-            </label>
-        </div>
-    );
-}
-
 interface ICustomLink {
+    id: number,
     title: string,
     source: string
 }
-
-type LinkAttribute = "Title" | "Source";
