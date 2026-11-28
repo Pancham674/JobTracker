@@ -22,11 +22,10 @@ export default function NewJobItem() {
                 setStateModel(grabbedItem.model);
                 setStateStatus(grabbedItem.status);
                 setCustomLinks(Object.entries(grabbedItem.hyperlinks).map(
-                    ([k, v], i) => 
-                    ({   id: i,
-                        title: k,
-                        source: v} as ICustomLink))
-                );
+                    ([k, v]) => 
+                        ({ title: k,
+                           source: v})
+                ));
             }
         }
         loadJobItem();
@@ -204,11 +203,11 @@ function CustomHyperlink ({customLink}: {customLink: ICustomLink} ) {
         <div className="custom-hyperlink">
             <label> Title:
                 <input className="title" placeholder="LinkedIn, Glassdoor, etc." required  
-                    defaultValue={customLink.title ? customLink.title : ""} onChange={(e) => updateLinkValues(customLink, e.currentTarget.value, "Title")}/>
+                    defaultValue={customLink.title} onChange={(e) => updateLinkValues(customLink, e.currentTarget.value, "Title")}/>
             </label>
             <label>Source:
                 <input className="value" placeholder="https://www.linkedin.com/..." required
-                    defaultValue={customLink.source ? customLink.source: ""} onChange={(e) => updateLinkValues(customLink, e.currentTarget.value, "Source")}/>
+                    defaultValue={customLink.source} onChange={(e) => updateLinkValues(customLink, e.currentTarget.value, "Source")}/>
             </label>
         </div>
     );
