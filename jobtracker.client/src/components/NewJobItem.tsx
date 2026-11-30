@@ -1,11 +1,12 @@
 import { postJobItem, getJobItem, editJobItem } from "../services/api";
-import { useParams, useNavigate } from "react-router-dom";
 import { type IJobItem, getTodaysDate } from "../Interfaces";
+import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import type React from "react";
 import "../css/NewJobItem.css";
 
 export default function NewJobItem() {
+    const [customLinks, setCustomLinks] = useState<ICustomLink[]>([createEmptyLink(1)]);
     const [jobItem, setJobItem] = useState<IJobItem>();
     const [stateStatus, setStateStatus] = useState(0);
     const [stateModel, setStateModel] = useState(0);
@@ -20,6 +21,12 @@ export default function NewJobItem() {
                 setJobItem(grabbedItem);
                 setStateModel(grabbedItem.model);
                 setStateStatus(grabbedItem.status);
+                setCustomLinks(Object.entries(grabbedItem.hyperlinks).map(
+                    ([k, v], i) => 
+                        ({ id: i,
+                           title: k,
+                           source: v})
+                ));
             }
         }
         loadJobItem();
@@ -33,17 +40,16 @@ export default function NewJobItem() {
        
         newItem.applyDeadline = newItem.applyDeadline ? newItem.applyDeadline: `0001-01-01`; 
 
-        if (newItem && (e.currentTarget["company-job-listing"].value.trim() 
-            || e.currentTarget["company-website"].value.trim() || e.currentTarget["job-board"].value.trim())) {
+        //if any are empty then dont submit
+        if (newItem.title.trim() && newItem.company.trim() && !isAnyCustomLinkEmpty(customLinks)) {
             try {
                 newItem.status = Number(newItem.status);
                 newItem.model = Number(newItem.model);
-                newItem.hyperlinks = {
-                    "Jobboard": e.currentTarget["job-board"].value,
-                    "CompanyWebsite": e.currentTarget["company-website"].value,
-                    "CompanyJobListing": e.currentTarget["company-job-listing"].value
-                }
                 newItem.travelTime = e.currentTarget["travel-time"].value;
+                newItem.hyperlinks = convertHyperlinksToRecord(customLinks);
+
+                //if true then link titles were identical, even though it shouldnt be
+                if (customLinks.length > Object.keys(newItem.hyperlinks).length) throw new Error("Please make sure that every link title is distinct from one another and try again.")
 
                 if (jobItem) {
                     newItem.id = jobId;
@@ -57,15 +63,17 @@ export default function NewJobItem() {
 
                     setStateModel(0);
                     setStateStatus(0);
+                    setCustomLinks([createEmptyLink(1)]);
                 }
                 else navi("/");
             }
             catch(e) {
+                alert(e);
                 console.warn(e);
             }
         }
         else {
-            alert("Please make sure to add at least one link.");
+            alert("Please make sure to not leave the required inputs (title, company name, every link) with whitespaces and try again.");
         }
     }
 
@@ -133,20 +141,21 @@ export default function NewJobItem() {
                 </label>
             </fieldset>
 
-            <fieldset> 
-                <legend>Hyperlinks (one required)</legend> 
-                <label htmlFor="job-board">Job board
-                    <input type="text" name="job-board" id="job-board" 
-                        placeholder="Indeed, StepStone, LinkedIn..."  defaultValue={jobItem ? jobItem.hyperlinks.Jobboard : ""}/>
-                </label>
-                <label htmlFor="company-website">Company Website
-                    <input type="text" name="company-website" id="company-website" 
-                        placeholder="Carrer or Homepage" defaultValue={jobItem ? jobItem.hyperlinks.CompanyWebsite : ""}/>
-                </label>
-                <label htmlFor="company-job-listing">Companies Job Listing
-                    <input type="text" name="company-job-listing" id="company-job-listing" 
-                        placeholder="Direct link to job" defaultValue={jobItem ? jobItem.hyperlinks.CompanyJobListing : ""}/>
-                </label>
+            <fieldset id="hyperlinks"> 
+                <legend>Hyperlinks (5 max.)</legend>
+                <div className="btns">
+                    <button disabled={customLinks.length >= 5} 
+                            onClick={() => setCustomLinks([...customLinks, createEmptyLink(customLinks.length +1)])}
+                            type="button">Add more links
+                    </button>
+                    <button disabled={customLinks.length <= 1} 
+                            onClick={() => setCustomLinks(customLinks.slice(0, -1))} 
+                            type="button">Remove last link
+                    </button>
+                </div>
+                <div id="links-container">
+                    { customLinks.map(cl => <CustomHyperlink key={cl.id} customLink={cl} setCustomLinks={setCustomLinks}/>) }
+                </div>
             </fieldset>
 
             <fieldset>
@@ -161,10 +170,59 @@ export default function NewJobItem() {
                 <input type="checkbox" name="create-more" />
             </label> }
 
-            <div id="btns">
+            <div className="btns submit-cancel">
                 <button type="button" onClick={() => window.history.back()}>Cancel</button>
                 <button type="submit">{jobItem ? "Update" : "Create"}</button>
             </div>
         </form>
     );
+}
+
+function CustomHyperlink ({customLink, setCustomLinks}: {customLink: ICustomLink, setCustomLinks: React.Dispatch<React.SetStateAction<ICustomLink[]>>} ) {
+    function handleCustomLinkChange(customLink: ICustomLink, newValue: string, propToChange: PropertyName) {
+        if (propToChange === "Title") customLink.title = newValue;
+        else if (propToChange === "Source") customLink.source = newValue;
+        
+        setCustomLinks(prev => prev.map(cl => cl.id === customLink.id ? customLink : cl));      //replace current customlink in state
+    }
+    
+    return(
+        <div className="custom-hyperlink">
+            <label> Title:
+                <input className="title" placeholder="LinkedIn, Glassdoor, etc." required  
+                    value={customLink.title} onChange={(e) => handleCustomLinkChange(customLink, e.currentTarget.value, "Title")}/>
+            </label>
+            <label>Source:
+                <input className="value" placeholder="https://www.linkedin.com/..." required
+                    value={customLink.source} onChange={(e) => handleCustomLinkChange(customLink, e.currentTarget.value, "Source")}/>
+            </label>
+        </div>
+    );
+
+    type PropertyName = "Title" | "Source";
+}
+
+function createEmptyLink(id: number): ICustomLink { 
+    return {
+        id: id,
+        title: "",
+        source: ""
+    }
+};
+
+/**Returns true if any title or source from a custom links array is empty*/
+function isAnyCustomLinkEmpty(icl: ICustomLink[]) {
+    return icl.some(cl => !(cl.title.trim() && cl.source.trim()));
+}
+
+function convertHyperlinksToRecord(icl: ICustomLink[]) {
+    const result: Record<string, string> = {};
+    icl.forEach(cl => result[cl.title] = cl.source);
+    return result;
+}
+
+interface ICustomLink {
+    id: number,         //even though titles are unique, we need a seperate id since the title can be identical before submitting
+    title: string,      //are unique after submitting and used as keys at the server
+    source: string
 }
