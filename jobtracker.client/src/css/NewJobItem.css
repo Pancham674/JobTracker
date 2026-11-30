@@ -4,7 +4,7 @@ fieldset#hyperlinks {
     gap: 1em;
 }
 
-.btns.links {
+#hyperlinks > .btns {
     justify-content: space-around;
     padding-left: 1em;
     flex-shrink: 0;
@@ -12,7 +12,7 @@ fieldset#hyperlinks {
     gap: 1em;
 }
 
-#custom-links {
+#links-container {
     scrollbar-width: thin;
     align-items: center;
     margin-right: 1em;
@@ -30,7 +30,7 @@ label {
     display: flex;
 }
 
-.btns.links, .custom-hyperlink {
+#hyperlinks > .btns, .custom-hyperlink {
     flex-direction: column;
 }
 
@@ -44,12 +44,12 @@ label {
     margin: 0;
 }
 
-.btns.links > button {
+#hyperlinks > .btns > button {
     width: stretch;
     margin: 0;
 }
 
-.btns.submit-cancel, #new-job-item {
+#new-job-item > .btns, #new-job-item {
     gap: 1em;
 }
 

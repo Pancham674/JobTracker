@@ -10,7 +10,7 @@ export default function NewJobItem() {
     const [jobItem, setJobItem] = useState<IJobItem>();
     const [stateStatus, setStateStatus] = useState(0);
     const [stateModel, setStateModel] = useState(0);
-    
+
     const jobId = Number(useParams().id);
     const navi = useNavigate();
     
@@ -40,6 +40,7 @@ export default function NewJobItem() {
        
         newItem.applyDeadline = newItem.applyDeadline ? newItem.applyDeadline: `0001-01-01`; 
 
+        //if any are empty then dont submit
         if (newItem.title.trim() && newItem.company.trim() && !isAnyCustomLinkEmpty(customLinks)) {
             try {
                 newItem.status = Number(newItem.status);
@@ -67,12 +68,12 @@ export default function NewJobItem() {
                 else navi("/");
             }
             catch(e) {
-                console.warn(e);
                 alert(e);
+                console.warn(e);
             }
         }
         else {
-            alert("Please make sure to add at least one link.");
+            alert("Please make sure to not leave the required inputs (title, company name, every link) with whitespaces and try again.");
         }
     }
 
@@ -142,7 +143,7 @@ export default function NewJobItem() {
 
             <fieldset id="hyperlinks"> 
                 <legend>Hyperlinks (5 max.)</legend>
-                <div className="btns links">
+                <div className="btns">
                     <button disabled={customLinks.length >= 5} 
                             onClick={() => setCustomLinks([...customLinks, createEmptyLink(customLinks.length +1)])}
                             type="button">Add more links
@@ -152,7 +153,7 @@ export default function NewJobItem() {
                             type="button">Remove last link
                     </button>
                 </div>
-                <div id="custom-links">
+                <div id="links-container">
                     { customLinks.map(cl => <CustomHyperlink key={cl.id} customLink={cl} setCustomLinks={setCustomLinks}/>) }
                 </div>
             </fieldset>
@@ -178,9 +179,9 @@ export default function NewJobItem() {
 }
 
 function CustomHyperlink ({customLink, setCustomLinks}: {customLink: ICustomLink, setCustomLinks: React.Dispatch<React.SetStateAction<ICustomLink[]>>} ) {
-    function handleCustomLinkChange(customLink: ICustomLink, newValue: string, attrToChange: LinkAttribute) {
-        if (attrToChange === "Title") customLink.title = newValue;
-        else if (attrToChange === "Source") customLink.source = newValue;
+    function handleCustomLinkChange(customLink: ICustomLink, newValue: string, propToChange: PropertyName) {
+        if (propToChange === "Title") customLink.title = newValue;
+        else if (propToChange === "Source") customLink.source = newValue;
         
         setCustomLinks(prev => prev.map(cl => cl.id === customLink.id ? customLink : cl));      //replace current customlink in state
     }
@@ -198,7 +199,7 @@ function CustomHyperlink ({customLink, setCustomLinks}: {customLink: ICustomLink
         </div>
     );
 
-    type LinkAttribute = "Title" | "Source";
+    type PropertyName = "Title" | "Source";
 }
 
 function createEmptyLink(id: number): ICustomLink { 
@@ -209,9 +210,9 @@ function createEmptyLink(id: number): ICustomLink {
     }
 };
 
-/**Returns true if any title or source from custom links array is empty*/
+/**Returns true if any title or source from a custom links array is empty*/
 function isAnyCustomLinkEmpty(icl: ICustomLink[]) {
-    return icl.find(cl => cl.title.trim() == "" || cl.source.trim() == "") != undefined;
+    return icl.some(cl => !(cl.title.trim() && cl.source.trim()));
 }
 
 function convertHyperlinksToRecord(icl: ICustomLink[]) {
@@ -221,7 +222,7 @@ function convertHyperlinksToRecord(icl: ICustomLink[]) {
 }
 
 interface ICustomLink {
-    id: number,
-    title: string,
+    id: number,         //even though titles are unique, we need a seperate id since the title can be identical before submitting
+    title: string,      //are unique after submitting and used as keys at the server
     source: string
 }

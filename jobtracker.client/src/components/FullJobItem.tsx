@@ -63,14 +63,14 @@ export default function FullJobItem({toggleMe, deleteItem, jobItem}: {toggleMe: 
                     }
                     <div id="hyperlinks">
                         {
-                            Object.entries(jobItem.hyperlinks).map(([key, val]) => {
-                                if (!val.trim()) return;
+                            Object.entries(jobItem.hyperlinks).map(([title, src]) => {
+                                if (!src.trim()) return;
                                 return (
-                                    <a key={key}
+                                    <a key={title}
                                         className="item-value"
-                                        href={val}
+                                        href={src}
                                         target="_blank">
-                                        {key}
+                                        {title}
                                     </a>
                                 );
                             })
