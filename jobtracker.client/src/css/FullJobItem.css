@@ -2,12 +2,19 @@
     display: none;
 }
 
+#item, #notes {
+    scrollbar-width: thin;
+    max-height: 100px;
+    overflow-y: auto;
+}
+
 #item {
     background: var(--primary-color-2);
     flex-direction: column;
     min-width: 380px;
     display: flex;
     padding: 1em;
+    max-height: 430px;
 }
 
 #body, #item .section > div {
@@ -76,7 +83,9 @@
 #item #hyperlinks {
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     display: flex;
+    row-gap: 5px;
 }
 
 #btns {

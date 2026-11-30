@@ -59,7 +59,7 @@
     width: stretch;
 }
 
-select#status {
+#interactables select#status {
     overflow: hidden;
     padding: 0;
 }

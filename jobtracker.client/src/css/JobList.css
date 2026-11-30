@@ -1,7 +1,7 @@
 #table-container {
     border: var(--primary-color-1) 1px solid;
     scrollbar-width: thin;
-    max-height: 365px; /*33.19(px is a tr) * 11 (10 rows + header)*/
+    max-height: 381.15px; /*34.65px (one tr) * 11 (10 rows + header)*/
     overflow: auto;
     height: 400px;
 }
@@ -43,7 +43,7 @@ th#id {
 }
 
 th#title {
-    width: 50%
+    width: 45%;
 }
 
 th#company {
@@ -51,7 +51,7 @@ th#company {
 }
 
 th#status {
-    width: 10%
+    width: 15%
 }
 
 th#apply-date {

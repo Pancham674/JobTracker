@@ -2,12 +2,11 @@
 import { Route, Routes } from "react-router-dom";
 // import Footer from "./components/Footer.tsx";
 // import Header from "./components/Header.tsx";
-import "./css/App.css";
 import Home from "./pages/Home.tsx";
 
 export default function App() {
     return ( 
-        <div id="app">
+        <>
             {/* <Header /> */}
             <Routes>
                 <Route path="/" element={<Home />}/>
@@ -15,6 +14,6 @@ export default function App() {
                 <Route path="/edit/:id" element={<NewJobItem />}/>
             </Routes>
             {/* <Footer /> */}
-        </div>
+        </>
     );
 }

@@ -1,3 +1,12 @@
+#root:has(#new-job-item) {
+    justify-content: center;
+}
+
+fieldset > label, .custom-hyperlink {
+    width: min-content;
+    flex-wrap: wrap;
+}
+
 fieldset#hyperlinks {
     justify-content: left;
     min-width: 0;
@@ -34,11 +43,6 @@ label {
     flex-direction: column;
 }
 
-.custom-hyperlink {
-    width: min-content;
-    flex-wrap: wrap;
-}
-
 .custom-hyperlink > label > input {
     width: 10rem;
     margin: 0;
@@ -60,12 +64,7 @@ form h2 {
 #new-job-item {
     justify-items: center;
     align-items: center;
-    min-width: 380px;
     display: grid;
-}
-
-label input, label select {
-    margin-left: 1.5em;
 }
 
 label, legend {
