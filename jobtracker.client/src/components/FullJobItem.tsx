@@ -54,28 +54,28 @@ export default function FullJobItem({toggleMe, deleteItem, jobItem}: {toggleMe: 
                     </div>
                 </div>
             
-                <div id="body">
-                    { jobItem.notes.trim() && 
-                        <>
-                            <p id="notes-header">Notes:</p>
-                            <p id="notes" className="item-value">{jobItem.notes}</p>
-                        </>
-                    }
-                    <div id="hyperlinks">
-                        {
-                            Object.entries(jobItem.hyperlinks).map(([title, src]) => {
-                                if (!src.trim()) return;
-                                return (
-                                    <a key={title}
-                                        className="item-value"
-                                        href={src}
-                                        target="_blank">
-                                        {title}
-                                    </a>
-                                );
-                            })
-                        }
+                { jobItem.notes.trim() && 
+                    <div id="body">
+                        <p id="notes-header">Notes:</p>
+                        <p id="notes" className="item-value">{jobItem.notes}</p>
                     </div>
+                }
+
+                <div id="hyperlinks">
+                <p>Links: </p>
+                    {
+                        Object.entries(jobItem.hyperlinks).map(([title, src]) => {
+                            if (!src.trim()) return;
+                            return (
+                                <a key={title}
+                                    className="item-value"
+                                    href={src}
+                                    target="_blank">
+                                    {title}
+                                </a>
+                            );
+                        })
+                    }
                 </div>
             </div>
         </div>
