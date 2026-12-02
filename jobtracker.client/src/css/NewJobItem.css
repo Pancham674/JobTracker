@@ -113,3 +113,7 @@ label, legend, input::placeholder, textarea::placeholder {
 #submit {
     height: 5em;
 }
+
+legend {
+    margin: 0 auto;
+}

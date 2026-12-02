@@ -15,6 +15,7 @@ export default function NewJobItem() {
 
     const jobId = Number(useParams().id);
     const navi = useNavigate();
+    const goToHome = () => navi("/");
 
     useEffect(() => {
         async function loadJobItem() {
@@ -71,7 +72,7 @@ export default function NewJobItem() {
                     setApplyDate(getTodaysDate());
                     setCustomLinks([createEmptyLink(1)]);
                 }
-                else navi("/");
+                else goToHome();
             }
             catch(e) {
                 alert(e);
@@ -178,7 +179,7 @@ export default function NewJobItem() {
             </label> }
 
             <div className="btns submit-cancel">
-                <button type="button" onClick={() => window.history.back()}>Cancel</button>
+                <button type="button" onClick={goToHome}>Cancel</button>
                 <button type="submit">{jobItem ? "Update" : "Create"}</button>
             </div>
         </form>

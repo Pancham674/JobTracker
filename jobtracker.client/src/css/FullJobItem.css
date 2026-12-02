@@ -8,6 +8,10 @@
     overflow-y: auto;
 }
 
+#notes {
+    max-height: 5ch;
+}
+
 #item {
     background: var(--primary-color-2);
     flex-direction: column;

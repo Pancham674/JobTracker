@@ -98,5 +98,6 @@ h1, h2 {
     max-width: var(--container-max-width);
     min-width: 500px;
     margin: 0 auto;
+    height: 100%;
     width: 100%;
 }
