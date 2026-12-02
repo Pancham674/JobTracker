@@ -3,7 +3,7 @@ export interface IJobItem {
 	applyDeadline: Date | string,
 	hyperlinksJSON: string,
 	model: WorkingModels,
-	travelTime: Date,
+	travelTime: string,
 	location: string,
 	applyDate: Date,
 	company: string,

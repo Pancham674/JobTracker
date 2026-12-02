@@ -7,20 +7,24 @@ import "../css/NewJobItem.css";
 
 export default function NewJobItem() {
     const [customLinks, setCustomLinks] = useState<ICustomLink[]>([createEmptyLink(1)]);
+    const [applyDate, setApplyDate] = useState(getTodaysDate());
+    const [travelTime, setTravelTime] = useState("00:00");
     const [jobItem, setJobItem] = useState<IJobItem>();
-    const [stateStatus, setStateStatus] = useState(0);
-    const [stateModel, setStateModel] = useState(0);
+    const [status, setStatus] = useState(0);
+    const [model, setModel] = useState(0);
 
     const jobId = Number(useParams().id);
     const navi = useNavigate();
-    
+
     useEffect(() => {
         async function loadJobItem() {
             if (jobId) {
                 const grabbedItem: IJobItem = await getJobItem(jobId);
                 setJobItem(grabbedItem);
-                setStateModel(grabbedItem.model);
-                setStateStatus(grabbedItem.status);
+                setModel(grabbedItem.model);
+                setStatus(grabbedItem.status);
+                setApplyDate(`${grabbedItem.applyDate}`);
+                setTravelTime(`${grabbedItem.travelTime}`);
                 setCustomLinks(Object.entries(grabbedItem.hyperlinks).map(
                     ([k, v], i) => 
                         ({ id: i,
@@ -45,7 +49,7 @@ export default function NewJobItem() {
             try {
                 newItem.status = Number(newItem.status);
                 newItem.model = Number(newItem.model);
-                newItem.travelTime = e.currentTarget["travel-time"].value;
+                newItem.travelTime = travelTime;
                 newItem.hyperlinks = convertHyperlinksToRecord(customLinks);
 
                 //if true then link titles were identical, even though it shouldnt be
@@ -61,8 +65,10 @@ export default function NewJobItem() {
                     e.currentTarget.reset();
                     e.currentTarget["create-more"].checked = true;
 
-                    setStateModel(0);
-                    setStateStatus(0);
+                    setModel(0);
+                    setStatus(0);
+                    setTravelTime("00:00");
+                    setApplyDate(getTodaysDate());
                     setCustomLinks([createEmptyLink(1)]);
                 }
                 else navi("/");
@@ -99,9 +105,8 @@ export default function NewJobItem() {
             
             <fieldset> 
                 <label htmlFor="applyDate">*Date you applied
-                    <input type="date" name="applyDate" id="applyDate" 
-                        defaultValue={jobItem ? jobItem.applyDate.toString(): getTodaysDate()}
-                        required max={getTodaysDate()}/>
+                    <input type="date" name="applyDate" id="applyDate" required  
+                        value={applyDate} onChange={(e) => setApplyDate(e.currentTarget.value)} max={getTodaysDate()}/>
                 </label>
 
                 <label htmlFor="applyDeadline">Job listing deadline
@@ -114,7 +119,7 @@ export default function NewJobItem() {
                 </label>
 
                 <label htmlFor="status">Current status
-                    <select name="status" id="status" value={stateStatus}  onChange={(e) => setStateStatus(Number(e.currentTarget.value))}>
+                    <select name="status" id="status" value={status} onChange={(e) => setStatus(Number(e.currentTarget.value))}>
                         <option value={0}>Waiting</option >
                         <option value={1}>Declined</option >
                         <option value={2}>Interviewed</option >
@@ -125,7 +130,7 @@ export default function NewJobItem() {
 
             <fieldset> 
                 <label htmlFor="model">Working model
-                    <select name="model" id="model" value={stateModel}  onChange={(e) => setStateModel(Number(e.currentTarget.value))}>
+                    <select name="model" id="model" value={model} onChange={(e) => setModel(Number(e.currentTarget.value))}>
                         <option value={0}>On Site</option >
                         <option value={1}>Hybrid</option >
                         <option value={2}>Full Remote</option >
@@ -133,11 +138,13 @@ export default function NewJobItem() {
                 </label>
 
                 <label htmlFor="location">Work location
-                    <input type="text" name="location" id="location" placeholder={"Saints str.66 Hollow 2763"} />
+                    <input type="text" name="location" id="location" placeholder={"Saints str.66 Hollow 2763"}
+                           defaultValue={jobItem ? jobItem.location : ""}/>
                 </label>
 
                 <label htmlFor="travel-time">Travel time
-                    <input type="time" id="travel-time" defaultValue="00:00" name="travel-time"/>
+                    <input type="time" id="travel-time" name="travel-time"
+                            onChange={(e) => setTravelTime(e.currentTarget.value)} value={travelTime} />
                 </label>
             </fieldset>
 
