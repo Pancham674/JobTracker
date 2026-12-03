@@ -1,6 +1,9 @@
+#home, #page-btns {
+    display: flex;
+}
+
 #home {
     flex-direction: column;
-    display: flex;
 }
 
 .loading {
@@ -10,7 +13,6 @@
 #page-btns {
     justify-content: space-between;
     margin: 0 auto;
-    display: flex;
     width: 10em;
 }
 

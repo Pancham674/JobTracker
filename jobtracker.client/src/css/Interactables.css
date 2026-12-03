@@ -1,33 +1,27 @@
 #interactables {
     background-color: var(--primary-color-1);
-    flex-direction: column;
     padding: 0.5rem 1rem;
     align-self: center;
-    width: fit-content;
     position: relative;
 }
 
 #interactables, #interactables div {
     justify-content: center;
     align-items: center;
-    display: flex;
     gap: 10px;
 }
 
-#interactables div{
+#interactables div {
     width: 100%;
 }
 
 #app-count {
     border-bottom: 1px var(--primary-color-5) solid;
-    color: var(--primary-color-5);
     font-size: 1.1rem;
-    width: stretch;
     margin: 0;
 }
 
-#interactables label {
-    flex-direction: column;
+#interactables label, #interactables, #interactables div {
     display: flex;
 }
 
@@ -53,9 +47,11 @@
 }
 
 #interactables option {
-    color: var(--primary-color-5);
-    background-color: inherit;
     padding: 0.25em 0.5em;
+}
+
+#interactables option, #app-count {
+    color: var(--primary-color-5);
     width: stretch;
 }
 
@@ -71,13 +67,15 @@
 #interactables div#bottom-part {
     border: 1px solid var(--primary-color-5);
     border-top: 1px dashed var(--primary-color-5);
-    justify-content: space-around;
     background-color: inherit;
     padding-bottom: 0.5em;
     position: absolute;
     z-index: 1;
     top: 100%;
-    gap: 0;
+}
+
+#interactables div#bottom-part, div#page-reset {
+    justify-content: space-around;
 }
 
 #bottom-part[hidden] {
@@ -85,12 +83,17 @@
 }
 
 #interactables div#dates, div#page-reset {
-    flex-direction: column;
-    width: fit-content;
     gap: 0;
 }
 
+#interactables div#dates, div#page-reset, #interactables label, #interactables {
+    flex-direction: column;
+}
+
+#interactables div#dates, div#page-reset, #interactables {
+    width: fit-content;
+}
+
 div#page-reset {
-    justify-content: space-around;
     height: stretch;
 }

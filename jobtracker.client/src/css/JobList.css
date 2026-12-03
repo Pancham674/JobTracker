@@ -21,11 +21,14 @@ td, th {
     text-overflow: ellipsis;
     overflow: hidden;
     max-width: 0;
-    width: 100%;
 }
 
 td {
     white-space: nowrap;
+}
+
+td, th, table {
+    width: 100%;
 }
 
 table {
@@ -35,7 +38,6 @@ table {
     table-layout: fixed;
     position: relative;
     user-select: none;
-    width: 100%;
 }
 
 th#id {
@@ -50,11 +52,7 @@ th#company {
     width: 20%
 }
 
-th#status {
-    width: 15%
-}
-
-th#apply-date {
+th#status, th#apply-date {
     width: 15%
 }
 

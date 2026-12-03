@@ -1,4 +1,4 @@
-#root:has(#new-job-item) {
+#root:has(#new-job-item), .custom-hyperlink, .btns {
     justify-content: center;
 }
 
@@ -9,33 +9,30 @@ fieldset > label, .custom-hyperlink {
 
 fieldset#hyperlinks {
     justify-content: left;
+    padding-top: 0;
     min-width: 0;
+}
+
+fieldset#hyperlinks, #hyperlinks > .btns, #links-container, #new-job-item > .btns {
     gap: 1em;
 }
 
 #hyperlinks > .btns {
-    justify-content: space-around;
     padding-left: 1em;
     flex-shrink: 0;
-    height: 100%;
-    gap: 1em;
 }
 
 #links-container {
     scrollbar-width: thin;
-    align-items: center;
     margin-right: 1em;
     overflow-x: auto;
-    display: flex;
-    gap: 1em;
 }
 
 label {
     font-size: 0.8rem;
 }
 
-.custom-hyperlink, .btns {
-    justify-content: center;
+.custom-hyperlink, .btns, #links-container, fieldset {
     display: flex;
 }
 
@@ -45,25 +42,22 @@ label {
 
 .custom-hyperlink > label > input {
     width: 10rem;
-    margin: 0;
 }
 
 #hyperlinks > .btns > button {
     width: stretch;
+}
+
+form h2, #hyperlinks > .btns > button, .custom-hyperlink > label > input {
     margin: 0;
 }
 
-#new-job-item > .btns, #new-job-item {
-    gap: 1em;
-}
-
-form h2 {
-    margin: 0;
+#new-job-item, fieldset, #links-container {
+    align-items: center;
 }
 
 #new-job-item {
     justify-items: center;
-    align-items: center;
     display: grid;
 }
 
@@ -71,12 +65,13 @@ label, legend {
     user-select: none;
 }
 
+#hyperlinks > .btns, fieldset {
+    justify-content: space-around;
+}
+
 fieldset {
     border: 1px solid var(--primary-color-5);
-    justify-content: space-around;
-    align-items: center;
     flex-direction: row;
-    display: flex;
     padding: 1em 0;
     width: 100%;
 }
@@ -100,9 +95,13 @@ legend, #create-more, fieldset {
     background-color: var(--primary-color-1);
 }
 
+textarea#notes, #hyperlinks > .btns, fieldset:has(> textarea#notes) {
+    height: 100%;
+}
+
 textarea#notes {
-    min-height: 2ch;
-    min-width: 30ch;
+    min-height: 10ch;
+    min-width: 50ch;
     width: 90%;
 }
 
