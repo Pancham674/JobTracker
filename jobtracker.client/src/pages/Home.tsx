@@ -13,7 +13,8 @@ export default function Home() {
     const [jobItem, setJobItem] = useState<IJobItem>();
     const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
     
-    const pageFilters = useRef<Filters>({       //use object to save the filters and reuse them for page flipping, deleting, etc.
+    //use object to save the filters and reuse them for page flipping, deleting, etc.
+    const pageFilters = useRef<Filters>({
         startDate: undefined,
 	    status:  undefined,
 	    pageSize: undefined,
@@ -43,6 +44,7 @@ export default function Home() {
 
     function searchAndFilter(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
+
         //grap all formdata and use it for the filter
         const formData = Object.fromEntries(new FormData(e.currentTarget).entries());
         const statArr = Array.from((e.currentTarget["status"] as HTMLSelectElement).selectedOptions).map(o => Number(o.value));
@@ -126,8 +128,8 @@ export default function Home() {
                     <PageButtons hasPrevPage={pageInfo!.hasPrevPage} hasNextPage={pageInfo!.hasNextPage} handlePageFlip={onPageFlip} />
                 </>
                 : <h2 className="loading">Reload this page once the server has started!</h2> }                
-            {jobItem ? 
-                <FullJobItem toggleMe={toggleFullJobItem} deleteItem={deleteItem} jobItem={jobItem}/>
+            {jobItem 
+                ? <FullJobItem toggleMe={toggleFullJobItem} deleteItem={deleteItem} jobItem={jobItem}/>
                 : <h2 className="loading">Click a job Item to view its details.</h2>}
         </div>
     );

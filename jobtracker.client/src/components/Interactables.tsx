@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { getTodaysDate } from "../Interfaces";
+import { getDateFormatString } from "../Interfaces";
 import { useState } from "react";
 
 import "../css/Interactables.css";
@@ -7,7 +7,7 @@ import "../css/Interactables.css";
 export default function Interactables({jobCount, handleSearchAndFilter, handleResetAll, unfilteredItemsCount}: 
     {jobCount: number, handleSearchAndFilter: (e: React.SubmitEvent<HTMLFormElement>) => void, handleResetAll: () => void, unfilteredItemsCount: number}) {
   const [isFilterHidden, setIsFilterHidden] = useState(true);
-  const todaysDate = getTodaysDate();
+  const todaysDate = getDateFormatString();
   const navi = useNavigate();
 
   return (

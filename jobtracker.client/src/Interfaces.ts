@@ -1,11 +1,10 @@
 export interface IJobItem {
 	hyperlinks: Record<string, string>,
-	applyDeadline: Date | string,
-	hyperlinksJSON: string,
+	applyDeadline: string,
 	model: WorkingModels,
 	travelTime: string,
+	applyDate: string,
 	location: string,
-	applyDate: Date,
 	company: string,
 	status: Status,
 	title: string,
@@ -58,10 +57,10 @@ export type PageActions = "Previous" | "Next";
 
 export type ToggleActions = "Hide" | "Show";
 
-export function getTodaysDate() {
-	const date = new Date();
-	const day = date.getDate().toString();
-	const month = (date.getMonth() +1).toString();
-	const todaysDate = `${date.getFullYear()}-${month.length == 1 ? 0 + month: month}-${day.length == 1 ? 0 + day: day}`;	
-	return todaysDate;
+/**Default parameter date will be todays date if left empty*/
+export function getDateFormatString(date = new Date()) {
+	const offset = date.getTimezoneOffset();
+	date = new Date(date.getTime() - (offset*60*1000));
+	const dateString = date.toISOString().split("T")[0];	
+	return dateString;
 }

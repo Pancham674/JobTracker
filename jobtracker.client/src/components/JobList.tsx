@@ -22,7 +22,7 @@ export default function JobList({handleJobItemClick, list}: {handleJobItemClick:
 
                             <td>{i.company}</td>
                             <td>{convertToStatusString(i.status)}</td>
-                            <td>{new Date(i.applyDate).toLocaleDateString("en-GB")}</td>
+                            <td>{i.applyDate}</td>
                         </tr>
                     )}
                 </tbody>
