@@ -1,44 +1,29 @@
 import type { Filters, IJobItem, IPageInfo, PageActions, ToggleActions } from "../Interfaces.ts";
-import { deleteJobItem, getAllJobItems, getJobItem } from "../services/api.ts";
+import { deleteJobItem, getJobItem } from "../services/api.ts";
 import Interactables from "../components/Interactables.tsx";
 import FullJobItem from "../components/FullJobItem.tsx";
 import PageButtons from "../components/PageButtons.tsx";
-import { useEffect, useRef, useState } from "react";
 import JobList from "../components/JobList.tsx";
+import { useState } from "react";
 import "../css/Home.css";
 
-export default function Home() {
-    const [isPageLoading, setIsPageLoading] = useState(true);
-    const [pageInfo, setPageInfo] = useState<IPageInfo>();
+export default function Home({pageInfo, loadPageInfo, pageFilters}: 
+    {pageInfo: IPageInfo, loadPageInfo: (pF: Filters) => Promise<void>, pageFilters: React.RefObject<Filters>}) {
     const [jobItem, setJobItem] = useState<IJobItem>();
-    const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
-    
-    //use object to save the filters and reuse them for page flipping, deleting, etc.
-    const pageFilters = useRef<Filters>({
-        startDate: undefined,
-	    status:  undefined,
-	    pageSize: undefined,
-        lastId: undefined,
-	    endDate: undefined,
-	    query:  undefined
-    });
 
-    useEffect(() => {
-        async function onFirstRender() {
-            await sleep(1000);  //wait for server to start before fetching
-            loadPageInfo(pageFilters.current);
-        }
-        onFirstRender();
-    }, []);
+    function loadPageInfoAndHideDetails() {
+        loadPageInfo(pageFilters.current);
+        toggleFullJobItem("Hide");
+    }
 
     function onPageFlip(action: PageActions) {
         if (action === "Next") {    //current highest id is the anchor for the next page
             pageFilters.current.lastId = pageInfo!.filteredRecords[pageInfo!.filteredRecords.length -1].id;
-            loadPageInfo(pageFilters.current);
+            loadPageInfoAndHideDetails();
         }
         else if (action === "Previous") {
             pageFilters.current.lastId = pageInfo!.lastIdOfPrevPage;
-            loadPageInfo(pageFilters.current);
+            loadPageInfoAndHideDetails();
         }
     }
 
@@ -60,7 +45,7 @@ export default function Home() {
         };
 
         //if nothing changed then do nothing
-        if (JSON.stringify(prevFilters) !== JSON.stringify(pageFilters.current)) loadPageInfo(pageFilters.current);
+        if (JSON.stringify(prevFilters) !== JSON.stringify(pageFilters.current)) loadPageInfoAndHideDetails();
     }
 
     function onResetAll(){
@@ -72,20 +57,7 @@ export default function Home() {
 	        endDate: undefined,
 	        query:  undefined
         };
-        loadPageInfo(pageFilters.current);
-    }
-
-    async function loadPageInfo(pageFilters: Filters) {
-        try {
-            const data = await getAllJobItems(pageFilters);
-            setIsPageLoading(false);
-            toggleFullJobItem("Hide");
-            setPageInfo(data);
-            console.log("Page Info gathered");
-        }
-        catch (e) {
-            console.warn(e);
-        }
+        loadPageInfoAndHideDetails();
     }
 
     async function onJobItemClick(clickedId: number) {
@@ -100,17 +72,17 @@ export default function Home() {
     }
 
     async function deleteItem() {
+        toggleFullJobItem("Hide");
+     
         try {
-            toggleFullJobItem("Hide");
             await deleteJobItem(jobItem!.id);
-
-            //since we stay on the same page, the items after this id will go up by one
-            pageFilters.current.lastId = pageInfo!.filteredRecords[0].id -1; 
-            loadPageInfo(pageFilters.current);
         }
         catch (e) {
             console.warn(e)
         }
+        //since we stay on the same page, the items after this id will go up by one
+        pageFilters.current.lastId = pageInfo!.filteredRecords[0].id -1; 
+        loadPageInfoAndHideDetails();
     }
 
     function toggleFullJobItem(action: ToggleActions) {
@@ -121,14 +93,12 @@ export default function Home() {
 
     return (
         <div id="home">
-            { !isPageLoading ? 
-                <>
-                    <Interactables handleSearchAndFilter={searchAndFilter} jobCount={pageInfo!.filteredRecordsCount} handleResetAll={onResetAll} unfilteredItemsCount={pageInfo!.unfilteredRecordsCount}/>
-                    <JobList handleJobItemClick={onJobItemClick} list={pageInfo!.filteredRecords}/>
-                    <PageButtons hasPrevPage={pageInfo!.hasPrevPage} hasNextPage={pageInfo!.hasNextPage} handlePageFlip={onPageFlip} />
-                </>
-                : <h2 className="loading">Reload this page once the server has started!</h2> }                
-            {jobItem 
+            <>
+                <Interactables handleSearchAndFilter={searchAndFilter} jobCount={pageInfo!.filteredRecordsCount} handleResetAll={onResetAll} unfilteredItemsCount={pageInfo!.unfilteredRecordsCount}/>
+                <JobList handleJobItemClick={onJobItemClick} list={pageInfo!.filteredRecords}/>
+                <PageButtons hasPrevPage={pageInfo!.hasPrevPage} hasNextPage={pageInfo!.hasNextPage} handlePageFlip={onPageFlip} />
+            </>
+            { jobItem 
                 ? <FullJobItem toggleMe={toggleFullJobItem} deleteItem={deleteItem} jobItem={jobItem}/>
                 : <h2 className="loading">Click a job Item to view its details.</h2>}
         </div>
