@@ -28,8 +28,6 @@ export default function NewJobItem() {
         }
         loadJobItem();
     }, [jobId])
-    console.log("Rendered. JobItem Obj:", jobItem)
-
     function submitJobItem(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
         //if any are empty then dont submit
