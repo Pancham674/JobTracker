@@ -1,4 +1,4 @@
-import type { Filters, JobItem } from "../Interfaces";
+import type { Filters, JobItem } from "../Globals";
 
 const BASE_URL = "http://localhost:5155/api/JobItem";
 

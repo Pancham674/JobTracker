@@ -1,5 +1,5 @@
 import { postJobItem, getJobItem, editJobItem } from "../services/api";
-import { type JobItem, getDateForDateInputs } from "../Interfaces";
+import { type JobItem, getDateForDateInputs } from "../Globals";
 import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import type React from "react";
@@ -28,7 +28,6 @@ export default function NewJobItem() {
         }
         loadJobItem();
     }, [jobId])
-    
     console.log("Rendered. JobItem Obj:", jobItem)
 
     function submitJobItem(e: React.SubmitEvent<HTMLFormElement>) {

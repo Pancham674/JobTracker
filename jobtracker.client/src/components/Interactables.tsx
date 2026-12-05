@@ -1,4 +1,4 @@
-import { getDateForDateInputs } from "../Interfaces";
+import { getDateForDateInputs } from "../Globals";
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 

@@ -1,4 +1,4 @@
-﻿import type { PageInfo, Filters } from "./Interfaces.ts";
+﻿import type { PageInfo, Filters } from "./Globals.ts";
 import NewJobItem from "./components/NewJobItem.tsx";
 import { useState, useRef, useEffect } from "react";
 import { getAllJobItems } from "./services/api.ts";

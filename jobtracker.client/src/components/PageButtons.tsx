@@ -1,4 +1,4 @@
-import { type PageActions } from "../Interfaces.ts";
+import { type PageActions } from "../Globals.ts";
 
 export default function PageButtons({hasNextPage, hasPrevPage, handlePageFlip}: {hasNextPage: boolean, hasPrevPage: boolean, handlePageFlip: (e: PageActions) => void}) {
   return (

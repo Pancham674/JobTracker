@@ -1,4 +1,4 @@
-import { convertToStatusString, convertToWorkingModelString, type JobItem, type ToggleActions } from "../Interfaces.ts";
+import { convertToStatusString, convertToWorkingModelString, getDateAsLocaleString, type JobItem, type ToggleActions } from "../Globals.ts";
 import { useNavigate } from "react-router-dom";
 import "../css/FullJobItem.css";
 
@@ -80,10 +80,6 @@ export default function FullJobItem({toggleMe, deleteItem, jobItem}: {toggleMe: 
             </div>
         </div>
     );
-}
-
-function getDateAsLocaleString(date: string) {
-    return new Date(date).toLocaleString().split(",")[0];
 }
 
 function ToHourMinString(travelTime: string) {

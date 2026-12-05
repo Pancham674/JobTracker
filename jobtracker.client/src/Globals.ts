@@ -68,3 +68,7 @@ export function getDateForDateInputs(date = new Date()) {
 	const dateString = date.toISOString().split("T")[0];	
 	return dateString;
 }
+
+export function getDateAsLocaleString(date: string) {
+    return new Date(date).toLocaleString().split(",")[0];
+}

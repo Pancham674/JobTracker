@@ -1,4 +1,4 @@
-import type { Filters, JobItem, PageInfo, PageActions, ToggleActions } from "../Interfaces.ts";
+import type { Filters, JobItem, PageInfo, PageActions, ToggleActions } from "../Globals.ts";
 import { deleteJobItem, getJobItem } from "../services/api.ts";
 import Interactables from "../components/Interactables.tsx";
 import FullJobItem from "../components/FullJobItem.tsx";

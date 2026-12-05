@@ -1,4 +1,4 @@
-import { convertToStatusString, type JobItem } from "../Interfaces.ts";
+import { convertToStatusString, getDateAsLocaleString, type JobItem } from "../Globals.ts";
 import "../css/JobList.css";
 
 export default function JobList({handleJobItemClick, list}: {handleJobItemClick: (c: number) => void, list: JobItem[]}) {
@@ -22,7 +22,7 @@ export default function JobList({handleJobItemClick, list}: {handleJobItemClick:
 
                             <td>{i.company}</td>
                             <td>{convertToStatusString(i.status)}</td>
-                            <td>{i.applyDate}</td>
+                            <td>{getDateAsLocaleString(i.applyDate)}</td>
                         </tr>
                     )}
                 </tbody>
