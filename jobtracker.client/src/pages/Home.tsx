@@ -1,4 +1,4 @@
-import type { Filters, IJobItem, IPageInfo, PageActions, ToggleActions } from "../Interfaces.ts";
+import type { Filters, JobItem, PageInfo, PageActions, ToggleActions } from "../Interfaces.ts";
 import { deleteJobItem, getJobItem } from "../services/api.ts";
 import Interactables from "../components/Interactables.tsx";
 import FullJobItem from "../components/FullJobItem.tsx";
@@ -8,8 +8,8 @@ import { useState } from "react";
 import "../css/Home.css";
 
 export default function Home({pageInfo, loadPageInfo, pageFilters}: 
-    {pageInfo: IPageInfo, loadPageInfo: (pF: Filters) => Promise<void>, pageFilters: React.RefObject<Filters>}) {
-    const [jobItem, setJobItem] = useState<IJobItem>();
+    {pageInfo: PageInfo, loadPageInfo: (pF: Filters) => Promise<void>, pageFilters: React.RefObject<Filters>}) {
+    const [jobItem, setJobItem] = useState<JobItem>();
 
     function loadPageInfoAndHideDetails() {
         loadPageInfo(pageFilters.current);

@@ -1,6 +1,6 @@
-﻿import type { IPageInfo, Filters } from "./Interfaces.ts";
-import { useState, useRef, useEffect } from "react";
+﻿import type { PageInfo, Filters } from "./Interfaces.ts";
 import NewJobItem from "./components/NewJobItem.tsx";
+import { useState, useRef, useEffect } from "react";
 import { getAllJobItems } from "./services/api.ts";
 import { Route, Routes } from "react-router-dom";
 import Home from "./pages/Home.tsx";
@@ -8,7 +8,7 @@ import Home from "./pages/Home.tsx";
 export default function App() {
     const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
     const [isPageLoading, setIsPageLoading] = useState(true);
-    const [pageInfo, setPageInfo] = useState<IPageInfo>();
+    const [pageInfo, setPageInfo] = useState<PageInfo>();
     
     //use object to save the filters and reuse them for page flipping, deleting, etc.
     const pageFilters = useRef<Filters>({

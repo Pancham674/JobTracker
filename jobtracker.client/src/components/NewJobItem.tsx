@@ -1,5 +1,5 @@
 import { postJobItem, getJobItem, editJobItem } from "../services/api";
-import { type IJobItem, getDateFormatString } from "../Interfaces";
+import { type JobItem, getDateForDateInputs } from "../Interfaces";
 import { useParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import type React from "react";
@@ -7,7 +7,7 @@ import "../css/NewJobItem.css";
 
 export default function NewJobItem() {
     const [customLinks, setCustomLinks] = useState<ICustomLink[]>([createEmptyLink(1)]);
-    const [jobItem, setJobItem] = useState<IJobItem>(createEmptyJobItem());         //is either an existing or a new one 
+    const [jobItem, setJobItem] = useState<JobItem>(createEmptyJobItem());         //is either an existing or a new one 
     const jobId = Number(useParams().id);
     
     const navi = useNavigate();
@@ -16,7 +16,7 @@ export default function NewJobItem() {
     useEffect(() => {
         async function loadJobItem() {
             if (jobId) {
-                const grabbedItem: IJobItem = await getJobItem(jobId);
+                const grabbedItem: JobItem = await getJobItem(jobId);
                 setJobItem(grabbedItem);
                 setCustomLinks(Object.entries(grabbedItem.hyperlinks).map(
                     ([k, v], i) => 
@@ -35,7 +35,7 @@ export default function NewJobItem() {
         e.preventDefault();
         //if any are empty then dont submit
         if (jobItem.title!.trim() && jobItem.company!.trim() && !isAnyCustomLinkEmpty(customLinks)) {
-            const newItem = {...jobItem, hyperlinks: convertHyperlinksToRecord(customLinks)} as IJobItem
+            const newItem = {...jobItem, hyperlinks: convertHyperlinksToRecord(customLinks)} as JobItem
        
             //if true then link titles were identical, even though it shouldnt be
             if (customLinks.length > Object.keys(newItem.hyperlinks).length) {
@@ -93,7 +93,7 @@ export default function NewJobItem() {
             <fieldset> 
                 <label htmlFor="applyDate">*Date you applied
                     <input type="date" name="applyDate" id="applyDate" required  
-                        value={jobItem.applyDate as string} onChange={(e) => setJobItem({...jobItem, applyDate: e.currentTarget.value})} max={getDateFormatString()}/>
+                        value={jobItem.applyDate as string} onChange={(e) => setJobItem({...jobItem, applyDate: e.currentTarget.value})} max={getDateForDateInputs()}/>
                 </label>
 
                 <label htmlFor="applyDeadline">Job listing deadline
@@ -213,7 +213,7 @@ function convertHyperlinksToRecord(icl: ICustomLink[]) {
 
 function createEmptyJobItem() {
     return {
-        applyDate: getDateFormatString(),
+        applyDate: getDateForDateInputs(),
         applyDeadline: "0001-01-01",
         travelTime: "00:00",
         hyperlinks: {},
@@ -224,7 +224,7 @@ function createEmptyJobItem() {
         title: "",
         model: 0,
         id: 0
-    } as IJobItem;
+    } as JobItem;
 }
 
 interface ICustomLink {

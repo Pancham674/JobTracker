@@ -1,4 +1,4 @@
-export interface IJobItem {
+export interface JobItem {
 	hyperlinks: Record<string, string>,
 	applyDeadline: string,
 	model: WorkingModels,
@@ -12,8 +12,9 @@ export interface IJobItem {
 	id: number,
 }
 
-export interface IPageInfo {
-	filteredRecords: IJobItem[],
+/**Returned object from the server that contains the filtered records and other info about the current page */
+export interface PageInfo {
+	filteredRecords: JobItem[],
 	filteredRecordsCount: number,
 	hasNextPage: boolean,
 	hasPrevPage: boolean,
@@ -21,6 +22,7 @@ export interface IPageInfo {
 	unfilteredRecordsCount: number
 }
 
+/**Contains filters for the page*/
 export interface Filters {
 	startDate: string | undefined,
 	status: number[] | undefined,
@@ -53,12 +55,14 @@ export function convertToWorkingModelString(value: number) {
 	return workingModels[value];
 }
 
+/**Used for page navigation */
 export type PageActions = "Previous" | "Next";
 
+/**Used for showing/hiding a component */
 export type ToggleActions = "Hide" | "Show";
 
 /**Default parameter date will be todays date if left empty*/
-export function getDateFormatString(date = new Date()) {
+export function getDateForDateInputs(date = new Date()) {
 	const offset = date.getTimezoneOffset();
 	date = new Date(date.getTime() - (offset*60*1000));
 	const dateString = date.toISOString().split("T")[0];	

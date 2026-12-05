@@ -1,7 +1,7 @@
-import { convertToStatusString, type IJobItem } from "../Interfaces.ts";
+import { convertToStatusString, type JobItem } from "../Interfaces.ts";
 import "../css/JobList.css";
 
-export default function JobList({handleJobItemClick, list}: {handleJobItemClick: (c: number) => void, list: IJobItem[]}) {
+export default function JobList({handleJobItemClick, list}: {handleJobItemClick: (c: number) => void, list: JobItem[]}) {
     return (
         <div id="table-container">
             <table>

@@ -1,4 +1,4 @@
-import type { Filters, IJobItem } from "../Interfaces";
+import type { Filters, JobItem } from "../Interfaces";
 
 const BASE_URL = "http://localhost:5155/api/JobItem";
 
@@ -22,7 +22,7 @@ export async function getJobItem(id: number) {
     return await getData(`${BASE_URL}/${id}`, options);
 }
 
-export async function postJobItem(item: IJobItem) {
+export async function postJobItem(item: JobItem) {
     const options: RequestInit = {
         method: 'POST', 
         headers: {
@@ -35,7 +35,7 @@ export async function postJobItem(item: IJobItem) {
     return await getData(BASE_URL, options);
 }
 
-export async function editJobItem(item: IJobItem) {
+export async function editJobItem(item: JobItem) {
     const options: RequestInit = {
         method: 'PUT', 
         headers: {

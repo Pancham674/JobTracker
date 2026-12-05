@@ -1,8 +1,8 @@
-import { convertToStatusString, convertToWorkingModelString, type IJobItem, type ToggleActions } from "../Interfaces.ts";
+import { convertToStatusString, convertToWorkingModelString, type JobItem, type ToggleActions } from "../Interfaces.ts";
 import { useNavigate } from "react-router-dom";
 import "../css/FullJobItem.css";
 
-export default function FullJobItem({toggleMe, deleteItem, jobItem}: {toggleMe: (a: ToggleActions) => void, deleteItem: () => void, jobItem: IJobItem}) {
+export default function FullJobItem({toggleMe, deleteItem, jobItem}: {toggleMe: (a: ToggleActions) => void, deleteItem: () => void, jobItem: JobItem}) {
     const navi = useNavigate();
 
     return (
@@ -26,12 +26,12 @@ export default function FullJobItem({toggleMe, deleteItem, jobItem}: {toggleMe: 
                         </div>
                         <div>
                             <p>Applied on:</p>
-                            <p className="item-value">{new Date(jobItem.applyDate).toLocaleDateString("en-GB")}</p>
+                            <p className="item-value">{getDateAsLocaleString(jobItem.applyDate)}</p>
                         </div>
                         { jobItem.applyDeadline.toString() != `0001-01-01` &&
                             <div>
                                 <p>Apply Deadline:</p>
-                                <p className="item-value">{new Date(jobItem.applyDeadline).toLocaleDateString("en-GB")}</p>
+                                <p className="item-value">{getDateAsLocaleString(jobItem.applyDeadline)}</p>
                             </div>}
                         <div>
                             <p>Status:</p>
@@ -49,7 +49,7 @@ export default function FullJobItem({toggleMe, deleteItem, jobItem}: {toggleMe: 
                         { (jobItem.travelTime && jobItem.travelTime.toString() != "00:00:00") && 
                             <div>
                                 <p>Travel time:</p>
-                                <p className="item-value">{ToHourMinString(jobItem.travelTime.toString())}</p>
+                                <p className="item-value">{ToHourMinString(jobItem.travelTime)}</p>
                         </div>}
                     </div>
                 </div>
@@ -82,7 +82,11 @@ export default function FullJobItem({toggleMe, deleteItem, jobItem}: {toggleMe: 
     );
 }
 
-function ToHourMinString(travelTime: string):string {
+function getDateAsLocaleString(date: string) {
+    return new Date(date).toLocaleString().split(",")[0];
+}
+
+function ToHourMinString(travelTime: string) {
     const times = travelTime.split(":");
     return `${times[0]}H ${times[1]}M`
 }
